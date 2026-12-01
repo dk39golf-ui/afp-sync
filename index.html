@@ -116,8 +116,9 @@ tr.sel{background:var(--band)}tbody tr{cursor:pointer}
       <label><span data-i="face"></span><select id="face"></select></label>
       <label><span data-i="p2a"></span><select id="p2a"><option value="1">ON</option><option value="0">OFF</option></select></label>
       <label><span data-i="mode"></span><select id="slow"><option value="0" data-i="normal"></option><option value="1" data-i="slowM"></option></select></label>
-      <label><span data-i="off"></span><select id="off"><option value="0" data-i="smooth"></option><option value="1" data-i="buzz"></option><option value="2" data-i="silent"></option></select></label>
+      <label><span data-i="off"></span><select id="off"><option value="0" data-i="buzz"></option><option value="1" data-i="silent"></option><option value="2" data-i="smooth"></option></select></label>
       <label><span data-i="vol"></span><input id="vol" type="number" min="1" max="5" step="1"></label>
+      <label><span data-i="mnt"></span><select id="mnt"><option value="0">TOP</option><option value="1">SIDE</option></select></label>
     </form>
     <div class="row"><button class="btn main" id="send" style="background:var(--turf);color:#fff;border-color:var(--turf)" data-i="send"></button><span class="small" id="sendStat"></span></div>
   </section>
@@ -125,7 +126,7 @@ tr.sel{background:var(--band)}tbody tr{cursor:pointer}
   <section class="card" style="margin-top:24px">
     <div class="head"><h2 data-i="history"></h2>
       <div class="row" style="margin:0"><button class="btn" id="demo" data-i="demo"></button><button class="btn" id="csv" data-i="csv"></button><button class="btn" id="clear" data-i="clear"></button></div></div>
-    <div class="scroll"><table><thead><tr><th>#</th><th data-i="time"></th><th data-i="mode"></th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th data-i="noteH"></th></tr></thead><tbody id="hist"></tbody></table></div>
+    <div class="scroll"><table><thead><tr><th>#</th><th data-i="time"></th><th data-i="mode"></th><th data-i="addr"></th><th data-i="p5a"></th><th>P2</th><th>P3</th><th>P4</th><th>P5</th><th data-i="noteH"></th></tr></thead><tbody id="hist"></tbody></table></div>
     <p class="small" data-i="units"></p>
   </section>
 </div></main>
@@ -133,21 +134,21 @@ tr.sel{background:var(--band)}tbody tr{cursor:pointer}
 <script>
 {
 const T={
-ja:{sub:'アンギュラーフォースプレーン 練習アプリ',connect:'本体と接続',disconnect:'切断',demoOn:'デモ表示中',conn:'接続中',noBt:'このブラウザはBluetoothに対応していません。Android・パソコンのChromeかEdgeで、このページを直接開いてください（iPhoneはBluefyアプリ）。',btErr:'接続できませんでした：',faceAxis:'フェース角（＋開き／−閉じ）',coach:'コーチング',noteL:'このスイングのメモ（感じたこと）',settings:'設定',setHint:'変更すると本体のアドレス基準が取り直されます',club:'クラブ',len:'長さ（インチ）',plane:'プレーン角（度）',tol:'許容幅 ±cm',face:'フェース判定',p2a:'P2重心合わせ',mode:'モード',normal:'通常',slowM:'スロー',off:'音',smooth:'なめらか',buzz:'ピー・ブー',silent:'外れ無音',vol:'音量（1〜5）',send:'本体へ送る',sent:'送信しました',notConn:'未接続のため、この端末にだけ保存しました',history:'スイング履歴',demo:'デモスイング',csv:'CSVを書き出す',clear:'履歴を消す',clearQ:'もう一度押すと履歴を消します',time:'時刻',noteH:'メモ',units:'数値は重心のズレ（cm、＋上＝スティープ／−下＝フラット）。サンプル表示のスイングは例です。',swing:'スイング',sample:'サンプル',none:'まだスイングがありません。アドレスで静止→「ピッ」の後に振ってください。',top:'トップ',steep:'上（スティープ）',flat:'下（フラット）',open:'open',close:'close',inRate:'許容内の割合',
+ja:{sub:'アンギュラーフォースプレーン 練習アプリ',connect:'本体と接続',disconnect:'切断',demoOn:'デモ表示中',conn:'接続中',noBt:'このブラウザはBluetoothに対応していません。Android・パソコンのChromeかEdgeで、このページを直接開いてください（iPhoneはBluefyアプリ）。',btErr:'接続できませんでした：',faceAxis:'フェース角（＋開き／−閉じ）',coach:'コーチング',noteL:'このスイングのメモ（感じたこと）',settings:'設定',setHint:'変更すると本体のアドレス基準が取り直されます',club:'クラブ',len:'長さ（インチ）',plane:'AFP角（アンギュラーフォースプレーン・度）',tol:'許容幅 ±cm',face:'フェース判定',p2a:'P2重心合わせ',mode:'モード',normal:'通常',slowM:'スロー',off:'音',smooth:'なめらか',buzz:'ピー・ブー',silent:'正解だけ鳴る',vol:'音量（1〜5）',mnt:'取付（TOP＝キャップ／SIDE）',send:'本体へ送る',sent:'送信しました',notConn:'未接続のため、この端末にだけ保存しました',history:'スイング履歴',demo:'デモスイング',csv:'CSVを書き出す',clear:'履歴を消す',clearQ:'もう一度押すと履歴を消します',time:'時刻',noteH:'メモ',units:'数値は重心のズレ（cm、＋上＝スティープ／−下＝フラット）。サンプル表示のスイングは例です。',swing:'スイング',sample:'サンプル',none:'まだスイングがありません。アドレスで静止→「ピッ」の後に振ってください。',top:'トップ',gap:'ギャップ',addr:'構え',p5a:'P5シャフト',steep:'上（スティープ）',flat:'下（フラット）',open:'open',close:'close',inRate:'許容内の割合',
 fact:(n,p,m,dir,k)=>`直近${n}球：${p}の重心は平均${m}cm ${dir}。許容内は${k}/${n}球。`,
 good:(n)=>`直近${n}球はP2〜P5すべて許容内が中心です。許容幅を0.5cm狭めるか、通常モードで同じ感覚を確かめましょう。`,
 spread:(p,s)=>`${p}のばらつき（±${s}cm）が大きめです。まず同じ形を繰り返すことを優先しましょう。`,
 tips:{P2:{st:'テイクバックでヘッドがプレーンより上に上がっています。P2でトウが上を向き、重心がシャフト軸線上に来る位置をスローモードで確かめましょう。',fl:'テイクバックでヘッドがプレーンより下（インサイド）に入っています。手元とヘッドの関係を保ったまま、P2までスローでなぞりましょう。'},P3:{st:'P3でクラブがプレーンより立っています。P2の形を保ったまま上げ続けられているか確認しましょう。',fl:'P3でクラブがプレーンより寝ています。体の回転に対して腕とクラブが遅れていないか見てみましょう。'},P4:{st:'トップでヘッドがプレーンより上です。トップの位置をスローで作り、音がピーのまま止まれるか試しましょう。',fl:'トップでヘッドがプレーンより下です。トップでクラブが寝ていないか、スローで確認しましょう。'},P5:{st:'切り返しでヘッドがプレーンより上に外れています（かぶり気味）。トップからP5までをスローで、音が切れない範囲でなぞりましょう。',fl:'切り返しでヘッドがプレーンより下に落ちています。P5でクラブが寝すぎていないか、スローで確かめましょう。'}},
 faceTip:(p,o,d)=>`${p}でフェースが平均${d}° ${o?'開いて':'閉じて'}います。`,
 q:{st:(i,p,v)=>`${i}球目は${p}で${v}cm上に外れました。そのとき、何か気になったことはありましたか？`,fl:(i,p,v)=>`${i}球目は${p}で${v}cm下に外れました。いつもと違う感覚はありましたか？`,ok:(i)=>`${i}球目はすべて許容内でした。そのスイングで一番意識していたことは何ですか？`}},
-en:{sub:'Angular Force Plane practice app',connect:'Connect device',disconnect:'Disconnect',demoOn:'Demo view',conn:'Connected',noBt:'This browser has no Bluetooth support. Open this page directly in Chrome or Edge on Android or a computer (on iPhone, use the Bluefy app).',btErr:'Could not connect: ',faceAxis:'Face angle (+ open / − closed)',coach:'Coaching',noteL:'Note for this swing (what you felt)',settings:'Settings',setHint:'Changing a setting makes the device retake its address reference',club:'Club',len:'Length (inches)',plane:'Plane angle (°)',tol:'Tolerance ± cm',face:'Face check',p2a:'P2 CG on shaft line',mode:'Mode',normal:'Normal',slowM:'Slow',off:'Sound',smooth:'Smooth',buzz:'Beep/Buzz',silent:'Mute off',vol:'Volume (1–5)',send:'Send to device',sent:'Sent',notConn:'Not connected — saved on this device only',history:'Swing history',demo:'Demo swing',csv:'Export CSV',clear:'Clear history',clearQ:'Press again to clear history',time:'Time',noteH:'Note',units:'Values are CG deviation in cm (+ above = steep / − below = flat). Swings marked sample are examples.',swing:'Swing',sample:'sample',none:'No swings yet. Hold still at address, wait for the beep, then swing.',top:'Top',steep:'above (steep)',flat:'below (flat)',open:'open',close:'closed',inRate:'Within tolerance',
+en:{sub:'Angular Force Plane practice app',connect:'Connect device',disconnect:'Disconnect',demoOn:'Demo view',conn:'Connected',noBt:'This browser has no Bluetooth support. Open this page directly in Chrome or Edge on Android or a computer (on iPhone, use the Bluefy app).',btErr:'Could not connect: ',faceAxis:'Face angle (+ open / − closed)',coach:'Coaching',noteL:'Note for this swing (what you felt)',settings:'Settings',setHint:'Changing a setting makes the device retake its address reference',club:'Club',len:'Length (inches)',plane:'AFP angle (Angular Force Plane, °)',tol:'Tolerance ± cm',face:'Face check',p2a:'P2 CG on shaft line',mode:'Mode',normal:'Normal',slowM:'Slow',off:'Sound',smooth:'Smooth',buzz:'Beep/Buzz',silent:'Beep on plane',vol:'Volume (1–5)',mnt:'Mount (TOP = cap / SIDE)',send:'Send to device',sent:'Sent',notConn:'Not connected — saved on this device only',history:'Swing history',demo:'Demo swing',csv:'Export CSV',clear:'Clear history',clearQ:'Press again to clear history',time:'Time',noteH:'Note',units:'Values are CG deviation in cm (+ above = steep / − below = flat). Swings marked sample are examples.',swing:'Swing',sample:'sample',none:'No swings yet. Hold still at address, wait for the beep, then swing.',top:'Top',gap:'Gap',addr:'Address',p5a:'P5 shaft',steep:'above (steep)',flat:'below (flat)',open:'open',close:'closed',inRate:'Within tolerance',
 fact:(n,p,m,dir,k)=>`Last ${n} swings: at ${p} the CG averaged ${m} cm ${dir}. ${k}/${n} within tolerance.`,
 good:(n)=>`Your last ${n} swings stayed mostly within tolerance from P2 to P5. Tighten the tolerance by 0.5 cm, or check the same feel in Normal mode.`,
 spread:(p,s)=>`The spread at ${p} (±${s} cm) is large. Focus on repeating one shape first.`,
 tips:{P2:{st:'In the takeaway the head rises above the plane. In Slow mode, find the P2 position where the toe points up and the CG sits on the shaft line.',fl:'In the takeaway the head drops below the plane (inside). Keep the hands-to-head relationship and trace to P2 in Slow mode.'},P3:{st:'At P3 the club is steeper than the plane. Check that you keep the P2 shape while you keep lifting.',fl:'At P3 the club is flatter than the plane. See whether the arms and club lag behind the body turn.'},P4:{st:'At the top the head is above the plane. Build the top slowly and see if you can stop while the tone stays on.',fl:'At the top the head is below the plane. Check in Slow mode whether the club lays off at the top.'},P5:{st:'In transition the head moves above the plane (over the top). Trace top to P5 in Slow mode without losing the tone.',fl:'In transition the head drops below the plane. Check in Slow mode whether the club gets too flat at P5.'}},
 faceTip:(p,o,d)=>`At ${p} the face is ${o?'open':'closed'} by ${d}° on average.`,
 q:{st:(i,p,v)=>`Swing ${i} went ${v} cm above the plane at ${p}. Did you notice anything at that moment?`,fl:(i,p,v)=>`Swing ${i} went ${v} cm below the plane at ${p}. Did anything feel different?`,ok:(i)=>`Swing ${i} stayed within tolerance everywhere. What were you focusing on in that swing?`}},
-sv:{sub:'Övningsapp för Angular Force Plane',connect:'Anslut enheten',disconnect:'Koppla från',demoOn:'Demovisning',conn:'Ansluten',noBt:'Den här webbläsaren saknar Bluetooth-stöd. Öppna sidan direkt i Chrome eller Edge på Android eller en dator (på iPhone, använd appen Bluefy).',btErr:'Kunde inte ansluta: ',faceAxis:'Bladvinkel (+ öppen / − stängd)',coach:'Coachning',noteL:'Anteckning om svingen (vad du kände)',settings:'Inställningar',setHint:'När en inställning ändras tar enheten om sin adressreferens',club:'Klubba',len:'Längd (tum)',plane:'Planvinkel (°)',tol:'Tolerans ± cm',face:'Bladkontroll',p2a:'P2: tyngdpunkt på skaftlinjen',mode:'Läge',normal:'Normal',slowM:'Långsam',off:'Ljud',smooth:'Mjuk',buzz:'Pip/Surr',silent:'Tyst ut',vol:'Volym (1–5)',send:'Skicka till enheten',sent:'Skickat',notConn:'Inte ansluten – sparat bara på den här enheten',history:'Svinghistorik',demo:'Demosving',csv:'Exportera CSV',clear:'Rensa historik',clearQ:'Tryck igen för att rensa historiken',time:'Tid',noteH:'Anteckning',units:'Värdena är tyngdpunktens avvikelse i cm (+ ovanför = brant / − under = flack). Svingar märkta exempel är exempel.',swing:'Sving',sample:'exempel',none:'Inga svingar än. Stå still i adressen, vänta på pipet och svinga.',top:'Topp',steep:'ovanför (brant)',flat:'under (flack)',open:'öppen',close:'stängd',inRate:'Inom tolerans',
+sv:{sub:'Övningsapp för Angular Force Plane',connect:'Anslut enheten',disconnect:'Koppla från',demoOn:'Demovisning',conn:'Ansluten',noBt:'Den här webbläsaren saknar Bluetooth-stöd. Öppna sidan direkt i Chrome eller Edge på Android eller en dator (på iPhone, använd appen Bluefy).',btErr:'Kunde inte ansluta: ',faceAxis:'Bladvinkel (+ öppen / − stängd)',coach:'Coachning',noteL:'Anteckning om svingen (vad du kände)',settings:'Inställningar',setHint:'När en inställning ändras tar enheten om sin adressreferens',club:'Klubba',len:'Längd (tum)',plane:'AFP-vinkel (Angular Force Plane, °)',tol:'Tolerans ± cm',face:'Bladkontroll',p2a:'P2: tyngdpunkt på skaftlinjen',mode:'Läge',normal:'Normal',slowM:'Långsam',off:'Ljud',smooth:'Mjuk',buzz:'Pip/Surr',silent:'Pip i plan',vol:'Volym (1–5)',mnt:'Montering (TOP = hätta / SIDE)',send:'Skicka till enheten',sent:'Skickat',notConn:'Inte ansluten – sparat bara på den här enheten',history:'Svinghistorik',demo:'Demosving',csv:'Exportera CSV',clear:'Rensa historik',clearQ:'Tryck igen för att rensa historiken',time:'Tid',noteH:'Anteckning',units:'Värdena är tyngdpunktens avvikelse i cm (+ ovanför = brant / − under = flack). Svingar märkta exempel är exempel.',swing:'Sving',sample:'exempel',none:'Inga svingar än. Stå still i adressen, vänta på pipet och svinga.',top:'Topp',gap:'Gap',addr:'Adress',p5a:'P5 skaft',steep:'ovanför (brant)',flat:'under (flack)',open:'öppen',close:'stängd',inRate:'Inom tolerans',
 fact:(n,p,m,dir,k)=>`Senaste ${n} svingarna: vid ${p} låg tyngdpunkten i snitt ${m} cm ${dir}. ${k}/${n} inom tolerans.`,
 good:(n)=>`Dina senaste ${n} svingar höll sig mest inom toleransen från P2 till P5. Minska toleransen med 0,5 cm, eller pröva samma känsla i normalläge.`,
 spread:(p,s)=>`Spridningen vid ${p} (±${s} cm) är stor. Fokusera först på att upprepa en och samma form.`,
@@ -161,7 +162,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let lang=store.get('afp.lang',(navigator.language||'ja').slice(0,2));if(!T[lang])lang='en';
-let cfg=Object.assign({club:7,len:37,plane:56,tol:2,face:20,p2a:1,slow:0,off:0,vol:3},store.get('afp.cfg',{}));
+let cfg=Object.assign({club:7,len:37,plane:56,tol:2,face:20,p2a:1,slow:0,off:0,vol:3,mnt:0},store.get('afp.cfg',{}));
 let swings=store.get('afp.swings',null);
 let sel=0,dev=null,rxCh=null,buf='',cur=null,clearArm=false,fw='';
 const L=()=>T[lang];
@@ -174,8 +175,8 @@ function makeSwing(bias,sample){
   for(let p=30;p<=top;p+=4)tr.push([0,Math.round(p),+(shape(p)+(rnd()-.5)*.6).toFixed(1),Math.round(f(4)*Math.min(1,p/90)+(rnd()-.5)*6)]);
   for(let p=top-4;p>=180;p-=4){const k=(top-p)/(top-180);tr.push([1,Math.round(p),+(f(2)+(f(3)-f(2))*k+(rnd()-.5)*.6).toFixed(1),Math.round(f(4)+(rnd()-.5)*6)])}
   const at=(ph,psi)=>{let b=null;for(const t of tr)if(t[0]===ph&&(!b||Math.abs(t[1]-psi)<Math.abs(b[1]-psi)))b=t;return b};
-  const pts=[at(0,90),at(0,180),tr.filter(t=>t[0]===0).pop(),tr[tr.length-1]].map(t=>({dev:t[2],face:t[3]}));
-  return {t:Date.now(),mode:+cfg.slow,club:cfg.club,plane:cfg.plane,tol:cfg.tol,faceTol:cfg.face,p:pts,trace:tr,note:'',sample}
+  const pts=[at(0,90),at(0,180),tr.filter(t=>t[0]===0).pop(),tr[tr.length-1]].map(t=>({dev:t[2],face:t[3]}));pts[0].gh=+((rnd()-.5)*8).toFixed(1);pts[0].gv=+((rnd()-.3)*4).toFixed(1);pts[2].gh=+((rnd()-.5)*16).toFixed(1);pts[2].gv=+((rnd()-.5)*10).toFixed(1);
+  return {t:Date.now(),mode:+cfg.slow,club:cfg.club,plane:cfg.plane,addr:+(58+rnd()*4).toFixed(1),p5a:+(cfg.plane-3+rnd()*6).toFixed(1),tol:cfg.tol,faceTol:cfg.face,p:pts,trace:tr,note:'',sample}
 }
 if(!swings){seed=11;const b=[[0.6,1.2,1.8,3.4,4],[0.3,0.8,1.2,2.6,2],[1.4,2.2,2.8,4.1,9],[0.2,0.5,0.9,1.6,-3],[0.9,1.6,2.1,3.8,6],[0.1,0.4,0.6,1.1,1]];
   swings=b.map((x,i)=>{const s=makeSwing(x,true);s.t=Date.now()-(b.length-i)*95000;return s})}
@@ -191,7 +192,7 @@ function i18n(){
   $('club').innerHTML=CLUBS.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
   fillForm();status();render();
 }
-function fillForm(){for(const k of ['club','len','plane','tol','face','p2a','slow','off','vol'])$(k).value=cfg[k]}
+function fillForm(){for(const k of ['club','len','plane','tol','face','p2a','slow','off','vol','mnt'])$(k).value=cfg[k]}
 function status(){
   $('conn').textContent=dev?L().disconnect:L().connect;
   $('stat').textContent=dev?`${L().conn}${fw?' · '+fw:''}`:(swings.some(s=>s.sample)?L().demoOn:'');
@@ -199,8 +200,8 @@ function status(){
 function render(){
   const s=swings[swings.length-1-sel];
   $('swTitle').textContent=s?`${L().swing} ${swings.length-sel}`:L().swing;
-  $('swMeta').innerHTML=s?`${esc(CLUBS[s.club]?.[0]||'')} · AFP ${esc(s.plane)}° · ±${esc(s.tol)}cm · ${s.mode?L().slowM:L().normal}${s.sample?`<span class="tag">${L().sample}</span>`:''}`:'';
-  $('tiles').innerHTML=P.map((p,i)=>{const q=s&&s.p[i];return `<div class="tile"><b>${p}</b><div class="v ${q?cls(q.dev,s.tol):''}">${q?fmt(q.dev):'--'}<small style="font-size:14px"> cm</small></div><div class="f ${q&&s.faceTol&&Math.abs(q.face)>s.faceTol?(q.face>0?'st':'fl'):'ok'}">${q?(q.face>=0?L().open:L().close)+' '+Math.abs(q.face)+'°':''}</div></div>`}).join('');
+  $('swMeta').innerHTML=s?`${esc(CLUBS[s.club]?.[0]||'')} · AFP ${esc(s.plane)}°${s.addr!=null?` · ${L().addr} ${(+s.addr).toFixed(1)}°`:''}${s.p5a!=null?` · ${L().p5a} ${(+s.p5a).toFixed(1)}°（${(s.p5a-s.plane>=0?'+':'')+(s.p5a-s.plane).toFixed(1)}）`:''} · ±${esc(s.tol)}cm · ${s.mode?L().slowM:L().normal}${s.sample?`<span class="tag">${L().sample}</span>`:''}`:'';
+  $('tiles').innerHTML=P.map((p,i)=>{const q=s&&s.p[i];return `<div class="tile"><b>${p}</b><div class="v ${q?cls(q.dev,s.tol):''}">${q?fmt(q.dev):'--'}<small style="font-size:14px"> cm</small></div><div class="f ${q&&s.faceTol&&Math.abs(q.face)>s.faceTol?(q.face>0?'st':'fl'):'ok'}">${q?(q.face>=0?L().open:L().close)+' '+Math.abs(q.face)+'°':''}</div>${q&&q.gh!=null?`<div class="f" style="color:var(--mute)">${L().gap} ${Math.hypot(q.gh,q.gv).toFixed(1)}cm</div>`:''}</div>`}).join('');
   $('note').value=s?s.note||'':'';$('note').disabled=!s;
   draws.forEach(d=>d());coach();table();
 }
@@ -251,7 +252,7 @@ function coach(){
 }
 function table(){
   const tb=$('hist');const t=d=>new Date(d).toLocaleTimeString(lang==='sv'?'sv-SE':lang,{hour:'2-digit',minute:'2-digit'});
-  tb.innerHTML=swings.map((s,i)=>({s,i})).reverse().map(({s,i})=>`<tr data-k="${swings.length-1-i}" class="${swings.length-1-i===sel?'sel':''}"><td>${i+1}${s.sample?'<span class="tag">'+L().sample+'</span>':''}</td><td>${t(s.t)}</td><td>${s.mode?L().slowM:L().normal}</td>${s.p.map(q=>`<td class="${q?cls(q.dev,s.tol):''}">${q?fmt(q.dev):'--'}</td>`).join('')}<td class="note">${esc(s.note||'')}</td></tr>`).join('');
+  tb.innerHTML=swings.map((s,i)=>({s,i})).reverse().map(({s,i})=>`<tr data-k="${swings.length-1-i}" class="${swings.length-1-i===sel?'sel':''}"><td>${i+1}${s.sample?'<span class="tag">'+L().sample+'</span>':''}</td><td>${t(s.t)}</td><td>${s.mode?L().slowM:L().normal}</td><td>${s.addr!=null?(+s.addr).toFixed(1)+'°':'--'}</td><td class="${s.p5a==null?'':Math.abs(s.p5a-s.plane)<=2?'ok':s.p5a>s.plane?'st':'fl'}">${s.p5a!=null?(+s.p5a).toFixed(1)+'°':'--'}</td>${s.p.map(q=>`<td class="${q?cls(q.dev,s.tol):''}">${q?fmt(q.dev):'--'}</td>`).join('')}<td class="note">${esc(s.note||'')}</td></tr>`).join('');
 }
 const save=()=>store.set('afp.swings',swings.slice(-300));
 
@@ -281,6 +282,9 @@ function line(l){
   else if(a[0]==='B')cur={t:Date.now(),mode:+cfg.slow,club:cfg.club,plane:cfg.plane,tol:cfg.tol,faceTol:cfg.face,p:[null,null,null,null],trace:[],note:'',sample:false};
   else if(!cur)return;
   else if(a[0]==='R')cur.mode=+a[1];
+  else if(a[0]==='A')cur.addr=a[1]/10;
+  else if(a[0]==='Q')cur.p5a=a[1]/10;
+  else if(a[0]==='G'&&cur.p[+a[1]-2]){cur.p[+a[1]-2].gh=a[2]/10;cur.p[+a[1]-2].gv=a[3]/10;}
   else if(a[0]==='P'&&a[2]!=='x')cur.p[+a[1]-2]={dev:a[2]/10,face:+a[3]};
   else if(a[0]==='T')cur.trace.push([a[1]==='d'?1:0,+a[2],a[3]/10,+a[4]]);
   else if(a[0]==='E'){swings.push(cur);cur=null;sel=0;save();render()}
@@ -290,7 +294,7 @@ function line(l){
 $('lang').onclick=e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;store.set('afp.lang',lang);i18n()};
 $('conn').onclick=connect;
 $('send').onclick=async()=>{
-  const nv={};for(const k of ['club','len','plane','tol','face','p2a','slow','off','vol'])nv[k]=parseFloat($(k).value);
+  const nv={};for(const k of ['club','len','plane','tol','face','p2a','slow','off','vol','mnt'])nv[k]=parseFloat($(k).value);
   if(['len','plane','tol','vol'].some(k=>isNaN(nv[k]))){fillForm();return}
   const ch=Object.keys(nv).filter(k=>nv[k]!==cfg[k]);Object.assign(cfg,nv);store.set('afp.cfg',cfg);
   if(!rxCh){$('sendStat').textContent=L().notConn;return}
@@ -301,8 +305,8 @@ $('note').oninput=()=>{const s=swings[swings.length-1-sel];if(s){s.note=$('note'
 $('hist').onclick=e=>{const r=e.target.closest('tr');if(!r)return;sel=+r.dataset.k;render()};
 $('demo').onclick=()=>{const b=[0,1,2,3].map(()=> (rnd()-.4)*4.5);b.push((rnd()-.5)*36);swings.push(makeSwing(b,true));sel=0;save();status();render()};
 $('csv').onclick=()=>{
-  const rows=[['no','time','mode','club','plane','tol','P2_cm','P2_face','P3_cm','P3_face','P4_cm','P4_face','P5_cm','P5_face','note']];
-  swings.forEach((s,i)=>rows.push([i+1,new Date(s.t).toISOString(),s.mode?'slow':'normal',CLUBS[s.club]?.[0],s.plane,s.tol,...s.p.flatMap(q=>q?[q.dev,q.face]:['',''])," "+(s.note||'')]));
+  const rows=[['no','time','mode','club','plane','address_deg','p5_shaft_deg','tol','P2_cm','P2_face','P3_cm','P3_face','P4_cm','P4_face','P5_cm','P5_face','P2_gap_cm','P4_gap_cm','note']];
+  swings.forEach((s,i)=>rows.push([i+1,new Date(s.t).toISOString(),s.mode?'slow':'normal',CLUBS[s.club]?.[0],s.plane,s.addr??'',s.p5a??'',s.tol, ...s.p.flatMap(q=>q?[q.dev,q.face]:['','']),...[0,2].map(i=>s.p[i]&&s.p[i].gh!=null?Math.hypot(s.p[i].gh,s.p[i].gv).toFixed(1):'')," "+(s.note||'')]));
   const csv=rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""').trim()}"`).join(',')).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='afp-swings.csv';a.click();
 };
